@@ -59,8 +59,7 @@ class ValidateBlendMode(
         returnDict =  {}
         msg = ""
 
-        stub = photoshop.stub()
-        layers = stub.get_layers()
+        layers = context.data["layers"]
 
         for layer in layers:
             layerDict = {}

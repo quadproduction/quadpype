@@ -399,6 +399,40 @@
                 {
                     "type": "dict",
                     "collapsible": true,
+                    "key": "ExtractOnlyAllowed",
+                    "label": "Extract only allowed layer colors",
+                    "checkbox_key": "enabled",
+                    "children": [
+                        {
+                            "type": "boolean",
+                            "key": "enabled",
+                            "label": "Enabled",
+                            "default": true
+                        },
+                        {
+                            "type": "enum",
+                            "key": "layer_colors",
+                            "label": "Layer colors",
+                            "multiselection": true,
+                            "enum_items": [
+                                {"red" : "Red"},
+                                {"orange" : "Orange"},
+                                {"yellowColor" : "Yellow"},
+                                {"grain" : "Green"},
+                                {"blue" : "Blue"},
+                                {"violet" : "Violet"},
+                                {"gray" : "Gray"},
+                                {"seafoam" : "Turquoise"},
+                                {"indigo" : "Indigo"},
+                                {"magenta" : "Magenta"},
+                                {"fuchsia" : "Fuchsia"}
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "dict",
+                    "collapsible": true,
                     "key": "ValidateNoSpecialChar",
                     "label": "Validate names without special characters",
                     "checkbox_key": "enabled",

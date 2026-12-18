@@ -27,7 +27,7 @@ class ExtractImage(pyblish.api.ContextPlugin):
         stub = photoshop.stub()
         hidden_layer_ids = set()
 
-        all_layers = stub.get_layers()
+        all_layers = context.data["layers"]
         for layer in all_layers:
             if not layer.visible:
                 hidden_layer_ids.add(layer.id)
