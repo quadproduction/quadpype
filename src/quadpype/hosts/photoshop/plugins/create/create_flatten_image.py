@@ -1,11 +1,12 @@
 from quadpype.pipeline import CreatedInstance
 
-from quadpype.lib import BoolDef
+from quadpype.lib import BoolDef, UISeparatorDef, EnumDef
 import quadpype.hosts.photoshop.api as api
 from quadpype.hosts.photoshop.lib import PSAutoCreator, clean_subset_name
 from quadpype.pipeline.create import get_subset_name
 from quadpype.lib import prepare_template_data
 from quadpype.client import get_asset_by_name
+from quadpype.settings import get_project_settings
 
 
 class AutoImageCreator(PSAutoCreator):
@@ -105,7 +106,7 @@ class AutoImageCreator(PSAutoCreator):
         ]
 
     def get_instance_attr_defs(self):
-        return [
+        attr_defs = [
             BoolDef(
                 "mark_for_review",
                 label="Review"
@@ -119,6 +120,28 @@ class AutoImageCreator(PSAutoCreator):
                 label="Extract Json"
             )
         ]
+        project_settings = get_project_settings(self.create_context.get_current_project_name())
+        enabled = project_settings['photoshop']['publish']['ExtractOnlyAllowed']['enabled']
+        if enabled:
+            attr_defs.extend([
+                UISeparatorDef(),
+                EnumDef(
+                    "hidden_colors",
+                    items=self._get_colors_items(),
+                    label="Layer Colors to Hide in\n Separate \"_hidden\" Export",
+                    default=self._get_colors_default(),
+                    multiselection=True
+                )
+            ])
+
+        return attr_defs
+
+    def _get_colors_items(self):
+        return [(color.value, color.name.capitalize()) for color in api.ColorEnum]
+
+    def _get_colors_default(self):
+        project_settings = get_project_settings(self.create_context.get_current_project_name())
+        return project_settings['photoshop']['publish']['ExtractOnlyAllowed']['layer_colors']
 
     def apply_settings(self, project_settings):
         plugin_settings = (

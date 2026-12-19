@@ -41,12 +41,12 @@ class ValidateNoEmptyLayers(
         return_list = list()
         msg = ""
 
-        stub = photoshop.stub()
-        layers = stub.get_layers()
+        layers = context.data["layers"]
 
         layers_ids = [layer.id for layer in layers if not layer.group]
         layers_by_ids = {layer.id: layer for layer in layers}
 
+        stub = photoshop.stub()
         empty_layers_dict = stub.are_layers_empty_by_ids(layers_ids)
         for layer_id in empty_layers_dict.keys():
             layer_by_id = layers_by_ids.get(layer_id)

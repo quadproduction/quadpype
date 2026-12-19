@@ -54,7 +54,7 @@ class ValidateNamesStartWithLegal(
 
         layers_with_errors = list()
 
-        for layer in photoshop.stub().get_layers():
+        for layer in context.data["layers"]:
             if re.search(START_NUMBER_PATTERN, layer.name):
                 layers_with_errors.append(layer)
 

@@ -67,8 +67,7 @@ class ValidateLayersNameLength(
         return_list = list()
         msg = f"\n\nThe layers names are too long:"
 
-        stub = photoshop.stub()
-        layers = stub.get_layers()
+        layers = instance.data["layers"]
         max_number_characters = project_settings.get("photoshop", {}).get("publish", {}).get("ValidateLayersNameLength", {}).get("max_number_characters", 31)
 
         for layer in layers:

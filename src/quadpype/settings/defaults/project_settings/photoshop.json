@@ -112,6 +112,10 @@
         },
         "ExtractJson":  {
             "enabled": true
+        },
+        "ExtractOnlyAllowed": {
+            "enabled": true,
+            "layer_colors": ["yellowColor"]
         }
     },
     "workfile_builder": {
