@@ -596,7 +596,11 @@ def composite_image(input_files_data):
 
 
 def rename_filepaths_by_frame_start(
-    filepaths_by_frame, range_start, range_end, new_frame_start
+    filepaths_by_frame,
+    range_start,
+    range_end,
+    new_frame_start,
+    suffix=None
 ):
     """Change frames in filenames of finished images to new frame start."""
 
@@ -627,9 +631,13 @@ def rename_filepaths_by_frame_start(
         src_filepath = os.path.normpath(filepaths_by_frame[src_frame])
         dirpath, src_filename = os.path.split(src_filepath)
         dst_filename = filename_template.format(frame=dst_frame)
-        dst_filepath = os.path.join(dirpath, dst_filename)
+        if suffix:
+            dst_filename = "{}{}.{}".format(
+                os.path.splitext(dst_filename)[0], suffix, os.path.splitext(dst_filename)[1][1:]
+            )
 
         if src_filename != dst_filename:
+            dst_filepath = os.path.join(dirpath, dst_filename)
             os.rename(src_filepath, dst_filepath)
 
         new_dst_filepaths[dst_frame] = dst_filepath

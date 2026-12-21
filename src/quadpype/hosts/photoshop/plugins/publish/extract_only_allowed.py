@@ -6,15 +6,7 @@ from quadpype.settings import get_project_settings
 
 
 class ExtractOnlyAllowed(publish.Extractor):
-    """Extract all layers (groups) marked for publish.
-
-    Usually publishable instance is created as a wrapper of layer(s). For each
-    publishable instance so many images as there is 'formats' is created.
-
-    Logic tries to hide/unhide layers minimum times.
-
-    Called once for all publishable instances.
-    """
+    """Extract only layers not marked as hidden."""
 
     order = publish.Extractor.order - 0.48
     label = "Extract Only Allowed"

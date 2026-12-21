@@ -122,6 +122,10 @@
             "enabled": false,
             "replace_pngs": true,
             "exr_compression": "ZIP"
+        },
+        "ExtractOnlyAllowed": {
+            "enabled": true,
+            "group_indexes": ["-1"]
         }
     },
     "load": {
