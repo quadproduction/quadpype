@@ -23,6 +23,8 @@ from .lib import (
     maintained_visibility
 )
 
+from .constants import ColorEnum
+
 __all__ = [
     # launch_logic
     "stub",
@@ -40,4 +42,7 @@ __all__ = [
     # lib
     "maintained_selection",
     "maintained_visibility",
-]
+
+    # constants
+    "ColorEnum"
+    ]

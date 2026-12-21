@@ -65,7 +65,7 @@ class ValidateNoSpecialChar(
                 single_replace['target']: single_replace['replace_by'] for single_replace in replace_chars
             }
 
-        for layer in photoshop.stub().get_layers():
+        for layer in context.data["layers"]:
             renamed_layer = layer.name
             if convert_accents:
                 renamed_layer = unicodedata.normalize('NFD', layer.name)

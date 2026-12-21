@@ -42,8 +42,7 @@ class ValidateLayersNameUniqueness(
         return_list = list()
         msg = ""
 
-        stub = photoshop.stub()
-        layers = stub.get_layers()
+        layers = context.data["layers"]
 
         layer_list = [layer.name for layer in layers]
         duplicates = set()

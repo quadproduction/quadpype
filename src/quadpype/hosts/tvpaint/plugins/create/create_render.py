@@ -38,6 +38,7 @@ import collections
 from typing import Any, Optional, Union
 
 from quadpype.client import get_asset_by_name
+from quadpype.settings import get_project_settings
 from quadpype.lib import (
     prepare_template_data,
     AbstractAttrDef,
@@ -1232,5 +1233,23 @@ class TVPaintSceneRenderCreator(TVPaintAutoCreator):
                 "extract_json",
                 label="Extract Json",
                 default=self.extract_json
+            ),
+            UISeparatorDef(),
+            EnumDef(
+                "hidden_group_indexes",
+                items=self._get_groups_enum(),
+                label="Layer Colors to Hide in\n Separate \"_hidden\" Export",
+                default=self._get_groups_default(),
+                multiselection=True
             )
         ]
+
+    def _get_groups_enum(self):
+        groups_enum = [(-1, "-1")]
+        for group in get_groups_data():
+            groups_enum.append((group["group_id"], str(group["group_id"])))
+        return groups_enum
+
+    def _get_groups_default(self):
+        project_settings = get_project_settings(self.create_context.get_current_project_name())
+        return [int(index) for index in project_settings['tvpaint']['publish']['ExtractOnlyAllowed']['group_indexes']]

@@ -274,6 +274,7 @@ class IntegrateThumbnails(pyblish.api.ContextPlugin):
 
         for instance_item in filtered_instance_items:
             instance, thumbnail_path, version_id = instance_item
+            thumbnail_representation = self._filter_thumbnail_representations(instance)
             instance_label = get_publish_instance_label(instance)
             version_doc = version_docs_by_str_id.get(version_id)
             if not version_doc:
@@ -296,6 +297,7 @@ class IntegrateThumbnails(pyblish.api.ContextPlugin):
                 "thumbnail_root": thumbnail_root,
                 "thumbnail_type": "thumbnail"
             })
+            template_data["representation"] = thumbnail_representation["name"]
 
             template_obj = anatomy.templates_obj["publish"]["thumbnail"]
             template_filled = template_obj.format_strict(template_data)
@@ -373,3 +375,11 @@ class IntegrateThumbnails(pyblish.api.ContextPlugin):
             ))
 
         op_session.commit()
+
+    def _filter_thumbnail_representations(self, instance):
+        representations = instance.data.get("representations", [])
+        for repre in representations:
+            if not "thumbnail" in repre.get("tags", []):
+                continue
+            return repre
+        return None
